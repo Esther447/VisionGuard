@@ -1,150 +1,107 @@
 "use client";
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { Send, Check, Mail, Phone, MapPin, Clock } from "lucide-react";
-import { FadeUp, SlideLeft, SlideRight } from "@/components/animations";
+import { Send, Mail, Phone, MapPin, Clock } from "lucide-react";
+import { SlideLeft, SlideRight } from "@/components/animations";
+import { site } from "@/lib/site";
 
 const info = [
-  { icon: Mail, label: "Email Us", value: "hello@visionguard.rw" },
-  { icon: Phone, label: "Call Us", value: "+250 788 000 000" },
-  { icon: MapPin, label: "Location", value: "Kigali, Rwanda" },
-  { icon: Clock, label: "Working Hours", value: "Mon – Fri, 8am – 6pm" },
+  { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
+  { icon: Phone, label: "Phone", value: site.phone, href: site.phoneHref },
+  { icon: MapPin, label: "Location", value: site.location },
+  { icon: Clock, label: "Working hours", value: site.hours },
 ];
 
-const services = [
+const topics = [
   "Web Design & Development",
   "Digital Systems",
-  "SEO & Digital Growth",
+  "Smart IoT Systems",
+  "E-Mboni",
+  "SEO & Online Visibility",
   "Branding & Identity",
-  "Training Program",
+  "Internships & Training",
   "Other",
 ];
 
-export default function ContactForm() {
-  const [sent, setSent] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", service: "", message: "" });
+const inputClass =
+  "w-full bg-slate-800 border border-slate-600 hover:border-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-500/40 text-white placeholder-slate-400 text-sm px-4 py-3.5 rounded-xl outline-none transition-colors duration-200";
+const labelClass = "block text-slate-200 text-sm font-medium mb-2";
 
-  const handleSubmit = (e: React.FormEvent) => {
+export default function ContactForm() {
+  const [draft, setDraft] = useState("");
+
+  // There is no mail server behind the site, so this opens the visitor's own
+  // email app with the message filled in. Nothing is lost silently.
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSent(true);
+    const data = new FormData(e.currentTarget);
+    const subject = `${data.get("topic")} enquiry from ${data.get("name")}`;
+    const body = `${data.get("message")}\n\n${data.get("name")}\n${data.get("email")}`;
+    const href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setDraft(href);
+    window.location.href = href;
   };
 
-  const inputClass =
-    "w-full bg-slate-800 border border-slate-700 hover:border-slate-500 focus:border-slate-400 text-white placeholder-slate-500 text-sm px-5 py-3.5 rounded-xl outline-none transition-colors duration-200";
-
   return (
-    <section className="bg-slate-950 py-20 px-6 md:px-10 border-t border-slate-800">
+    <section className="bg-slate-950 py-20 px-6 md:px-10 overflow-hidden">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-20">
-
-        {/* Left — info */}
-        <SlideLeft className="lg:col-span-2 flex flex-col gap-8">
-          <div>
-            <span className="text-slate-500 text-xs font-semibold uppercase tracking-[0.25em] block mb-2">
-              Contact Info
-            </span>
-            <h2 className="text-white font-bold text-3xl md:text-4xl leading-tight">
-              Let's start a<br />conversation.
-            </h2>
-            <p className="mt-4 text-slate-400 text-sm leading-relaxed">
-              Whether you're ready to launch a project or still exploring your
-              options — reach out and we'll help you figure out the best path
-              forward.
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-5">
-            {info.map(({ icon: Icon, label, value }) => (
+        <SlideLeft className="lg:col-span-2">
+          <h2 className="text-white font-bold text-3xl md:text-4xl leading-tight">Talk to us directly</h2>
+          <p className="mt-4 text-slate-400 leading-relaxed">
+            Ready to start, or still working out what you need? Either is fine. Call, email, or use the form.
+          </p>
+          <dl className="mt-9 flex flex-col gap-6">
+            {info.map(({ icon: Icon, label, value, href }) => (
               <div key={label} className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center flex-shrink-0">
-                  <Icon size={16} className="text-slate-300" />
-                </div>
+                <Icon size={20} aria-hidden className="text-blue-400 mt-1 flex-shrink-0" />
                 <div>
-                  <p className="text-slate-500 text-xs font-semibold uppercase tracking-widest">{label}</p>
-                  <p className="text-white text-sm font-medium mt-0.5">{value}</p>
+                  <dt className="text-slate-400 text-sm">{label}</dt>
+                  <dd className="text-white font-medium mt-0.5">
+                    {href ? <a href={href} className="hover:text-blue-300 transition-colors">{value}</a> : value}
+                  </dd>
                 </div>
               </div>
             ))}
-          </div>
+          </dl>
         </SlideLeft>
 
-        {/* Right — form */}
         <SlideRight className="lg:col-span-3">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 md:p-10">
-            {sent ? (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="flex flex-col items-center justify-center text-center py-16 gap-4"
-              >
-                <div className="w-14 h-14 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center">
-                  <Check size={24} className="text-green-400" />
-                </div>
-                <h3 className="text-white font-bold text-xl">Message Sent!</h3>
-                <p className="text-slate-400 text-sm max-w-xs">
-                  Thanks for reaching out. We'll get back to you within 24 hours.
-                </p>
-                <button
-                  onClick={() => { setSent(false); setForm({ name: "", email: "", service: "", message: "" }); }}
-                  className="mt-2 text-slate-400 hover:text-white text-xs underline transition-colors"
-                >
-                  Send another message
-                </button>
-              </motion.div>
-            ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-                <FadeUp>
-                  <h3 className="text-white font-bold text-xl mb-1">Send us a message</h3>
-                  <p className="text-slate-500 text-xs">Fill in the form and we'll be in touch shortly.</p>
-                </FadeUp>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <input
-                    className={inputClass}
-                    placeholder="Your name"
-                    required
-                    value={form.name}
-                    onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-                  />
-                  <input
-                    type="email"
-                    className={inputClass}
-                    placeholder="your@email.com"
-                    required
-                    value={form.email}
-                    onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
-                  />
-                </div>
-
-                <select
-                  required
-                  className={inputClass + " cursor-pointer"}
-                  value={form.service}
-                  onChange={e => setForm(f => ({ ...f, service: e.target.value }))}
-                >
-                  <option value="" disabled hidden>Select a service</option>
-                  {services.map(s => <option key={s} value={s}>{s}</option>)}
-                </select>
-
-                <textarea
-                  className={inputClass + " resize-none"}
-                  rows={5}
-                  placeholder="Tell us about your project..."
-                  required
-                  value={form.message}
-                  onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
-                />
-
-                <motion.button
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
-                  type="submit"
-                  className="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-900 font-semibold px-8 py-3.5 rounded-full text-sm transition-colors duration-200 self-start"
-                >
-                  Send Message <Send size={14} />
-                </motion.button>
-              </form>
-            )}
-          </div>
+          <form onSubmit={handleSubmit} className="bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-10 flex flex-col gap-5">
+            <h3 className="text-white font-bold text-xl">Write us a message</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label htmlFor="name" className={labelClass}>Your name</label>
+                <input id="name" name="name" autoComplete="name" required className={inputClass} />
+              </div>
+              <div>
+                <label htmlFor="email" className={labelClass}>Your email</label>
+                <input id="email" name="email" type="email" autoComplete="email" required className={inputClass} />
+              </div>
+            </div>
+            <div>
+              <label htmlFor="topic" className={labelClass}>What is it about?</label>
+              <select id="topic" name="topic" required defaultValue="" className={inputClass + " cursor-pointer"}>
+                <option value="" disabled hidden>Choose a topic</option>
+                {topics.map((t) => <option key={t}>{t}</option>)}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="message" className={labelClass}>Message</label>
+              <textarea id="message" name="message" rows={6} required className={inputClass + " resize-y"} />
+            </div>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              <button type="submit" className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3.5 rounded-full text-sm transition-colors duration-200">
+                Continue in email <Send size={14} aria-hidden />
+              </button>
+              <p className="text-slate-400 text-sm">Opens your email app with this message ready to send.</p>
+            </div>
+            <p role="status" className="text-slate-300 text-sm empty:hidden">
+              {draft && (
+                <>
+                  Press send in your email app to finish. Nothing opened? <a href={draft} className="text-blue-300 underline">Try again</a> or write to {site.email}.
+                </>
+              )}
+            </p>
+          </form>
         </SlideRight>
       </div>
     </section>

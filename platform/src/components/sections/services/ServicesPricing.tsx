@@ -19,7 +19,7 @@ const plans = [
     period: "one-time",
     desc: "For businesses ready to grow with a powerful digital presence.",
     features: ["Up to 10 pages", "Custom design", "SEO optimisation", "Blog setup", "Social media integration", "3 months support"],
-    cta: "Most Popular",
+    cta: "Get Started",
     highlight: true,
   },
   {
@@ -35,7 +35,7 @@ const plans = [
 
 export default function ServicesPricing() {
   return (
-    <section className="bg-white py-24 px-6 md:px-10">
+    <section id="pricing" className="scroll-mt-16 bg-white py-24 px-6 md:px-10">
       <div className="max-w-7xl mx-auto">
         <FadeUp className="text-center mb-16">
           <span className="text-slate-500 text-xs font-semibold uppercase tracking-[0.25em] block mb-3">Transparent Pricing</span>
@@ -62,14 +62,14 @@ export default function ServicesPricing() {
               >
                 {highlight && (
                   <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-slate-700 text-white text-[10px] font-bold uppercase tracking-widest px-4 py-1 rounded-full">
-                    Most Popular
+                    Recommended
                   </span>
                 )}
                 <div>
                   <p className={`text-xs font-bold uppercase tracking-widest mb-2 ${highlight ? "text-slate-400" : "text-slate-500"}`}>{name}</p>
-                  <div className="flex items-end gap-1">
+                  <div className="flex items-end gap-2">
                     <span className={`text-5xl font-black ${highlight ? "text-white" : "text-slate-800"}`}>{price}</span>
-                    {period !== "quote" && <span className={`text-sm mb-2 ${highlight ? "text-slate-400" : "text-slate-400"}`}>/{period}</span>}
+                    {period !== "quote" && <span className={`text-sm mb-2 ${highlight ? "text-slate-400" : "text-slate-400"}`}>{period}</span>}
                   </div>
                   <p className={`text-sm mt-2 leading-relaxed ${highlight ? "text-slate-400" : "text-slate-500"}`}>{desc}</p>
                 </div>

@@ -1,11 +1,12 @@
 "use client";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { Globe, Code2, BarChart3, Layers, Megaphone, GraduationCap, ArrowRight } from "lucide-react";
+import { Globe, Code2, BarChart3, Cpu, Megaphone, GraduationCap, ArrowRight } from "lucide-react";
 import { FadeUp, StaggerContainer, StaggerItem } from "@/components/animations";
 
 const services = [
   {
-    icon: Globe, tag: "Most Popular",
+    icon: Globe, tag: "",
     title: "Web Design & Development",
     desc: "We design and build modern, fast, mobile-first websites that look great, load fast, and convert visitors into customers.",
     features: ["Custom design", "Mobile responsive", "SEO ready", "Fast loading"],
@@ -23,10 +24,10 @@ const services = [
     features: ["Google listing", "Keyword strategy", "Local SEO", "Analytics setup"],
   },
   {
-    icon: Layers, tag: "",
-    title: "Custom Digital Tools",
-    desc: "Need something specific? We build portals, apps, and dashboards designed exactly around your unique business needs.",
-    features: ["Tailored solution", "Admin panel", "Data management", "Integrations"],
+    icon: Cpu, tag: "",
+    title: "Smart IoT Systems",
+    desc: "We design connected devices and the software behind them, from sensors to companion apps, like our E-Mboni wearable assistant.",
+    features: ["Device design", "Sensors & cameras", "Companion apps", "Integrations"],
   },
   {
     icon: Megaphone, tag: "",
@@ -74,12 +75,7 @@ export default function ServicesGrid() {
                 className="group relative flex flex-col bg-white border border-slate-100 rounded-2xl p-7 h-full overflow-hidden"
               >
                 {/* hover fill */}
-                <motion.div
-                  className="absolute inset-0 bg-slate-800 rounded-2xl origin-bottom"
-                  initial={{ scaleY: 0 }}
-                  whileHover={{ scaleY: 1 }}
-                  transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                />
+                <div className="absolute inset-0 bg-slate-800 rounded-2xl origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-300" />
                 <div className="relative z-10 flex flex-col flex-1">
                   {/* tag */}
                   {tag && (
@@ -99,9 +95,9 @@ export default function ServicesGrid() {
                       </li>
                     ))}
                   </ul>
-                  <button className="mt-6 inline-flex items-center gap-1.5 text-slate-600 group-hover:text-white text-xs font-semibold transition-colors duration-300">
-                    Learn more <ArrowRight size={12} />
-                  </button>
+                  <Link href="/contact" aria-label={`Ask about ${title}`} className="mt-6 inline-flex items-center gap-1.5 text-slate-600 group-hover:text-white text-xs font-semibold transition-colors duration-300">
+                    Ask about this <ArrowRight size={12} aria-hidden />
+                  </Link>
                 </div>
               </motion.div>
             </StaggerItem>

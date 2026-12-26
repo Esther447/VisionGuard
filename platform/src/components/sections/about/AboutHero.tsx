@@ -4,11 +4,7 @@ import { motion } from "framer-motion";
 export default function AboutHero() {
   return (
     <section className="relative bg-slate-900 overflow-hidden py-32">
-      <div className="absolute inset-0">
-        <img src="/images/Hero1.jpg" alt="" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-slate-900/82" />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/95 to-slate-900/40" />
-      </div>
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_50%,rgba(37,99,235,0.28),transparent_60%)]" />
       <div className="absolute inset-0 opacity-[0.04] pointer-events-none">
         <svg width="100%" height="100%">
           <defs>
@@ -19,7 +15,7 @@ export default function AboutHero() {
           <rect width="100%" height="100%" fill="url(#adots)" />
         </svg>
       </div>
-      <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-10">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10">
         <motion.div
           initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5 }}

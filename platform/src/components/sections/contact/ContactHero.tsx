@@ -43,7 +43,7 @@ export default function ContactHero() {
           transition={{ duration: 0.6, delay: 0.28 }}
           className="mt-6 text-slate-400 text-lg leading-relaxed max-w-xl mx-auto"
         >
-          Have a project in mind or just want to explore what's possible? We'd
+          Have a project in mind or just want to explore what&apos;s possible? We&apos;d
           love to hear from you.
         </motion.p>
       </div>

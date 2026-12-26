@@ -1,14 +1,14 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import { Globe, Code2, BarChart3, Layers, GraduationCap, Megaphone } from "lucide-react";
+import { Globe, Code2, BarChart3, Cpu, GraduationCap, Megaphone } from "lucide-react";
 import { FadeUp, StaggerContainer, StaggerItem } from "@/components/animations";
 
 const services = [
   { icon: Globe, title: "Web Design & Development", desc: "Modern, fast, and mobile-friendly websites that make a strong first impression and keep visitors engaged." },
   { icon: Code2, title: "Digital Systems", desc: "From booking platforms to management tools — smart systems that streamline how your business operates." },
   { icon: BarChart3, title: "Online Visibility", desc: "Get found online through SEO, Google listings, and digital presence strategies that actually work." },
-  { icon: Layers, title: "Custom Digital Tools", desc: "Tailored portals, dashboards, and apps designed specifically around your business needs." },
+  { icon: Cpu, title: "Smart IoT Systems", desc: "Connected devices and the software behind them, like our E-Mboni wearable assistant." },
   { icon: Megaphone, title: "Brand & Digital Identity", desc: "Clear, consistent brand identities that communicate trust and professionalism across every touchpoint." },
   { icon: GraduationCap, title: "Internships & Training", desc: "Hands-on programs for students and young professionals ready to build real digital skills." },
 ];
@@ -50,12 +50,7 @@ export default function Services() {
                 className="group relative bg-white border border-slate-100 rounded-2xl p-7 cursor-default overflow-hidden"
               >
                 {/* Hover background fill */}
-                <motion.div
-                  className="absolute inset-0 bg-slate-700 rounded-2xl origin-bottom"
-                  initial={{ scaleY: 0 }}
-                  whileHover={{ scaleY: 1 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                />
+                <div className="absolute inset-0 bg-slate-800 rounded-2xl origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-300" />
                 {/* Number */}
                 <span className="absolute top-5 right-6 text-6xl font-black text-slate-100 group-hover:text-slate-600 transition-colors duration-300 select-none leading-none">
                   {String(i + 1).padStart(2, "0")}

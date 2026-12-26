@@ -10,13 +10,13 @@ const brands = [
 export default function TrustedBy() {
   return (
     <section className="bg-white py-10 border-y border-slate-100 overflow-hidden">
-      <p className="text-center text-xs text-slate-400 uppercase tracking-[0.2em] font-semibold mb-6">Trusted by businesses across every industry</p>
+      <p className="text-center text-sm text-slate-500 font-semibold mb-6">Who we build for</p>
       <div className="relative">
         <div className="flex animate-marquee gap-12 w-max">
           {brands.map((brand, i) => (
             <div key={i} className="flex items-center gap-3 flex-shrink-0">
               <div className="w-1.5 h-1.5 rounded-full bg-slate-400" />
-              <span className="text-slate-400 text-sm font-medium whitespace-nowrap">{brand}</span>
+              <span className="text-slate-600 text-sm font-medium whitespace-nowrap">{brand}</span>
             </div>
           ))}
         </div>
