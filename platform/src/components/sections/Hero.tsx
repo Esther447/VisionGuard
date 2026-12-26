@@ -1,93 +1,36 @@
-"use client";
-import React from 'react'
-import { motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import EMboniMark from "@/components/EMboniMark";
 
-function Hero() {
+export default function Hero() {
   return (
-    <div className="relative w-full">
-      <div className="relative bg-[url('/images/Hero.jpg')] bg-cover bg-center min-h-[500px] h-[70vh] md:h-screen">
-
-        {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/70 to-slate-900/40" />
-
-        {/* Content */}
-        <div className="absolute inset-0 z-10 flex flex-col justify-center px-6 md:px-16 lg:px-24">
-          <motion.span
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="text-slate-300 text-sm font-semibold tracking-[0.2em] uppercase mb-4"
-          >
-            Digital Solutions Company
-          </motion.span>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 32 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight max-w-4xl"
-          >
-            Your Business,{" "}
-            <br className="hidden sm:block" />
-            <span className="text-slate-300">Seen Online.</span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="mt-5 text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed"
-          >
-            VisionGuard helps businesses become visible, trusted, and competitive
-            in the digital world — through modern websites, smart systems, and
-            tools built for real growth.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.45 }}
-            className="mt-8 flex flex-col sm:flex-row gap-4"
-          >
-            <motion.a
-              href="/contact"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
-              className="group inline-flex items-center justify-center gap-2 bg-slate-700 hover:bg-slate-800 text-white font-semibold px-8 py-3 rounded-full transition-colors duration-200 text-sm"
-            >
+    <section className="relative bg-slate-900 overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_45%,rgba(37,99,235,0.28),transparent_60%)]" />
+      <div className="relative max-w-7xl mx-auto px-6 md:px-10 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-14 items-center">
+        <div>
+          <h1 className="text-white text-4xl sm:text-5xl xl:text-6xl font-bold leading-[1.1] tracking-tight">
+            We develop vision. <br />
+            <span className="text-slate-400">We drive innovation.</span>
+          </h1>
+          <p className="mt-6 text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed">
+            VisionGuard is a technology company in Kigali. We build websites and
+            platforms, smart IoT systems, and assistive technology like E-Mboni,
+            our wearable assistant for people who are blind or visually impaired.
+          </p>
+          <div className="mt-9 flex flex-col sm:flex-row gap-4">
+            <Link href="/projects/e-mboni" className="group inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3.5 rounded-full transition-colors duration-200 text-sm">
+              Discover E-Mboni
+              <ArrowRight size={15} aria-hidden className="group-hover:translate-x-1 transition-transform duration-200" />
+            </Link>
+            <Link href="/contact" className="inline-flex items-center justify-center border border-slate-600 hover:border-white text-white font-semibold px-8 py-3.5 rounded-full transition-colors duration-200 text-sm">
               Start Your Project
-              <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform duration-200" />
-            </motion.a>
-            <motion.a
-              href="/projects"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center justify-center border border-white/40 hover:border-white text-white font-semibold px-8 py-3 rounded-full transition-colors duration-200 text-sm backdrop-blur-sm"
-            >
-              Explore Our Work
-            </motion.a>
-          </motion.div>
+            </Link>
+          </div>
         </div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-1 text-white/50 text-xs hidden md:flex"
-        >
-          <span>Scroll</span>
-          <motion.div
-            animate={{ y: [0, 6, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-            className="w-px h-8 bg-white/30"
-          />
-        </motion.div>
-
+        <Link href="/projects/e-mboni" className="block w-full max-w-[320px] sm:max-w-[420px] mx-auto rounded-[22%] shadow-2xl shadow-blue-950">
+          <EMboniMark eager />
+        </Link>
       </div>
-    </div>
-  )
+    </section>
+  );
 }
-
-export default Hero

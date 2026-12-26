@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import SchemaMarkup from "@/components/SchemaMarkup";
+import MotionProvider from "@/components/MotionProvider";
 
 const siteUrl = 'https://visionguard.digital';
 
@@ -60,7 +61,6 @@ export const metadata: Metadata = {
     description:
       'VisionGuard provides real-time AI computer vision monitoring, threat detection, and automated security analytics.',
     images: [`${siteUrl}/og-image.png`],
-    creator: '@VisionGuard',
   },
   robots: {
     index: true,
@@ -87,7 +87,8 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <SchemaMarkup />
-        {children}
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-white focus:text-slate-900 focus:px-4 focus:py-2 focus:rounded-md">Skip to content</a>
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

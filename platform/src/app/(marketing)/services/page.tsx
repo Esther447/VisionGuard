@@ -6,7 +6,7 @@ import ServicesFAQ from "@/components/sections/services/ServicesFAQ";
 import CTA from "@/components/sections/CTA";
 
 export const metadata = {
-  title: "Services — VisionGuard",
+  title: "Services",
   description: "Web design, digital systems, SEO, branding, and training programs for businesses in Rwanda.",
 };
 

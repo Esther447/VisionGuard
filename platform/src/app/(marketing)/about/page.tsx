@@ -6,7 +6,7 @@ import AboutProgram from "@/components/sections/about/AboutProgram";
 import CTA from "@/components/sections/CTA";
 
 export const metadata = {
-  title: "About Us — VisionGuard",
+  title: "About Us",
   description: "Learn about VisionGuard, our mission, our team, and our internship programs.",
 };
 

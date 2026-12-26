@@ -1,7 +1,8 @@
 "use client";
 import { SlideLeft, SlideRight } from "@/components/animations";
 import { motion } from "framer-motion";
-import { CheckCircle, ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { CheckCircle, ArrowRight, Code2, Cpu, Users, FolderOpen } from "lucide-react";
 
 const perks = [
   "Work on real client projects from day one",
@@ -13,7 +14,7 @@ const perks = [
 
 export default function AboutProgram() {
   return (
-    <section className="bg-slate-900 py-24 px-6 md:px-10 overflow-hidden">
+    <section id="program" className="scroll-mt-16 relative bg-slate-900 py-24 px-6 md:px-10 overflow-hidden">
       {/* subtle grid */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
         <svg width="100%" height="100%">
@@ -52,27 +53,27 @@ export default function AboutProgram() {
               </motion.li>
             ))}
           </ul>
-          <motion.button
-            whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
+          <Link
+            href="/contact"
             className="group mt-9 inline-flex items-center gap-2 bg-slate-700 hover:bg-slate-600 text-white font-semibold px-8 py-3.5 rounded-full text-sm transition-colors duration-200"
           >
             Apply for Internship
             <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-200" />
-          </motion.button>
+          </Link>
         </SlideLeft>
 
         <SlideRight>
           <div className="grid grid-cols-2 gap-4">
             {[
-              { val: "50+", label: "Students Trained", sub: "And counting" },
-              { val: "3mo", label: "Program Duration", sub: "Intensive & practical" },
-              { val: "90%", label: "Job Placement", sub: "Within 3 months" },
-              { val: "Free", label: "For Top Applicants", sub: "Merit-based spots" },
-            ].map(({ val, label, sub }) => (
+              { icon: Code2, label: "Web development", sub: "Frontend and backend" },
+              { icon: Cpu, label: "IoT and hardware", sub: "Devices like E-Mboni" },
+              { icon: Users, label: "Mentorship", sub: "From our engineers" },
+              { icon: FolderOpen, label: "Portfolio", sub: "Real work to show" },
+            ].map(({ icon: Icon, label, sub }) => (
               <div key={label} className="bg-slate-800 border border-slate-700 rounded-2xl p-6 flex flex-col gap-1">
-                <span className="text-4xl font-black text-white">{val}</span>
+                <Icon size={24} aria-hidden className="text-blue-400 mb-2" />
                 <span className="text-slate-200 font-semibold text-sm">{label}</span>
-                <span className="text-slate-500 text-xs">{sub}</span>
+                <span className="text-slate-400 text-sm">{sub}</span>
               </div>
             ))}
           </div>
