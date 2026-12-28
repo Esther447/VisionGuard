@@ -2,6 +2,10 @@ import { eMboni } from "@/lib/e-mboni";
 
 export type Post = {
   slug: string; title: string; date: string; category: string; excerpt: string;
+  /** Shown in Google results. seoTitle is only needed when the title is long. */
+  description: string; seoTitle?: string;
+  /** The page this article naturally leads to. */
+  next: { href: string; label: string };
   sections: { heading?: string; paragraphs?: string[]; list?: string[] }[];
 };
 
@@ -12,6 +16,9 @@ export const posts: Post[] = [
     date: "2026-12-26",
     category: "Projects",
     excerpt: "What E-Mboni is, who it is for, and how the device and the app work together.",
+    description: "What E-Mboni is, who it is for, and how the wearable and its app use AI vision and voice guidance to help people who are blind or visually impaired.",
+    seoTitle: "Introducing E-Mboni, a Wearable for the Blind",
+    next: { href: "/projects/e-mboni", label: "See the E-Mboni project" },
     sections: [
       { paragraphs: [eMboni.solution, "It clips on, so the wearer's hands stay free."] },
       { heading: "Why we are building it", paragraphs: [eMboni.mission, `Our vision is ${eMboni.vision.charAt(0).toLowerCase()}${eMboni.vision.slice(1)}`] },
@@ -26,6 +33,8 @@ export const posts: Post[] = [
     date: "2026-12-26",
     category: "Web Design",
     excerpt: "Five common problems you can check on your own website in ten minutes.",
+    description: "Slow pages, unclear headings, hidden contact details, broken forms and stock photos: five website mistakes you can check for yourself in ten minutes.",
+    next: { href: "/services/web-design", label: "See how we design websites" },
     sections: [
       { paragraphs: ["Most visitors decide quickly whether a business looks trustworthy. These five problems push them away, and you can check for all of them yourself."] },
       { heading: "1. It is slow on a phone", paragraphs: ["Open your site on mobile data, not office Wi-Fi. If you find yourself waiting, so do your customers. Oversized photos are the most common cause, and compressing them is usually the quickest fix."] },
@@ -41,6 +50,9 @@ export const posts: Post[] = [
     date: "2026-12-26",
     category: "SEO",
     excerpt: "A practical starting point for business owners, with no technical knowledge needed.",
+    description: "How to get a local business in Rwanda found on Google and Google Maps: business profile, keywords, reviews and consistent details, explained simply.",
+    seoTitle: "Get Your Business Found on Google in Rwanda",
+    next: { href: "/services/seo", label: "See our SEO service" },
     sections: [
       { paragraphs: ["Nobody can promise you first place on Google. But many local businesses skip the basics, so doing them well already helps."] },
       { heading: "Create a Google Business Profile", paragraphs: ["It is free, and it is how you appear on Google Maps. Add your exact name, category, location, phone number, opening hours, and real photos. Then complete Google's verification step."] },

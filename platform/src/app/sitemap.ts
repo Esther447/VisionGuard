@@ -1,12 +1,12 @@
-import type { MetadataRoute } from 'next';
-import { posts } from '@/lib/posts';
-import { site } from '@/lib/site';
-
-const pages = ['', '/about', '/services', '/projects', '/projects/e-mboni', '/blog', '/contact', '/features', '/docs'];
+import type { MetadataRoute } from "next";
+import { posts } from "@/lib/posts";
+import { services } from "@/lib/services";
+import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const pages = ["", "/services", ...services.map((s) => `/services/${s.slug}`), "/projects", "/projects/e-mboni", "/about", "/blog", "/contact"];
   return [
-    ...pages.map((path) => ({ url: `${site.url}${path}`, priority: path === '' ? 1 : 0.7 })),
-    ...posts.map((post) => ({ url: `${site.url}/blog/${post.slug}`, lastModified: post.date, priority: 0.5 })),
+    ...pages.map((path) => ({ url: `${site.url}${path}` })),
+    ...posts.map((post) => ({ url: `${site.url}/blog/${post.slug}`, lastModified: post.date })),
   ];
 }

@@ -1,45 +1,37 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import EMboniMark from "@/components/EMboniMark";
+import Page from "@/components/Page";
+import PageHead from "@/components/PageHead";
 import CTA from "@/components/sections/CTA";
 import { eMboni } from "@/lib/e-mboni";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Projects",
-  description: "What VisionGuard has built, starting with E-Mboni, a wearable smart assistant for people who are blind or visually impaired.",
-};
+  description: "What VisionGuard has built, starting with E-Mboni, a wearable smart assistant for people who are blind or visually impaired, made in Kigali, Rwanda.",
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (
-    <>
-      <section className="bg-slate-900 px-6 md:px-10 pt-20 pb-24">
-        <div className="max-w-7xl mx-auto">
-          <h1 className="text-white font-bold text-5xl md:text-7xl tracking-tight">Our projects</h1>
-          <p className="mt-6 text-slate-300 text-lg leading-relaxed max-w-xl">
-            Technology we have designed and built ourselves.
-          </p>
-          <article className="mt-14 grid grid-cols-1 lg:grid-cols-2 bg-slate-950 border border-slate-800 rounded-3xl overflow-hidden">
-            <div className="p-10 md:p-14 flex items-center justify-center bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.3),transparent_70%)]">
-              <div className="w-full max-w-[380px]"><EMboniMark eager /></div>
-            </div>
-            <div className="p-8 md:p-14 flex flex-col justify-center">
-              <h2 className="text-white font-bold text-3xl md:text-4xl">{eMboni.name}</h2>
-              <p className="mt-2 text-blue-400 font-medium">{eMboni.tagline}</p>
-              <p className="mt-6 text-slate-300 leading-relaxed">{eMboni.solution}</p>
-              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
-                {eMboni.features.map(({ icon: Icon, title }) => (
-                  <li key={title} className="flex items-center gap-2 text-slate-300 text-sm"><Icon size={16} aria-hidden className="text-blue-400" />{title}</li>
-                ))}
-              </ul>
-              <Link href="/projects/e-mboni" className="group mt-9 self-start inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3.5 rounded-full text-sm transition-colors">
-                See the full project <ArrowRight size={15} aria-hidden className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </div>
-          </article>
+    <Page>
+      <PageHead trail={[{ label: "Projects", href: "/projects" }]} title="Technology we designed and built ourselves" />
+      <article className="bg-night text-white">
+        <div className="wrap section grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20 items-center">
+          <div className="max-w-[30rem] mx-auto w-full"><EMboniMark eager /></div>
+          <div>
+            <h2 className="display">{eMboni.name}</h2>
+            <p className="mt-3 text-xl font-semibold text-[#8fb0ff]">{eMboni.tagline}</p>
+            <p className="lede !text-[#b6bfcd] mt-6 max-w-[36rem]">{eMboni.solution}</p>
+            <ul className="mt-7 flex flex-wrap gap-x-7 gap-y-3">
+              {eMboni.features.map(({ icon: Icon, title }) => <li key={title} className="flex items-center gap-2.5"><Icon size={20} aria-hidden className="text-[#8fb0ff]" />{title}</li>)}
+            </ul>
+            <Link href="/projects/e-mboni" className="btn mt-9 bg-white text-[#07090d] hover:bg-[#cfdcff]">See the project <ArrowRight size={18} aria-hidden /></Link>
+          </div>
         </div>
-      </section>
-      <CTA />
-    </>
+      </article>
+      <CTA title="Your project could be next." />
+    </Page>
   );
 }
