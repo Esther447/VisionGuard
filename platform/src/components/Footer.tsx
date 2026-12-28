@@ -1,65 +1,57 @@
-import Image from "next/image";
 import Link from "next/link";
-import { Phone, Mail, Clock, MapPin } from "lucide-react";
+import { LogoMark, Wordmark } from "@/components/Logo";
+import { services } from "@/lib/services";
 import { site } from "@/lib/site";
-import emblem from "../../public/images/emblem.png";
 
-const footerLinks = {
-  Company: [
-    { label: "About Us", href: "/about" },
-    { label: "Our Team", href: "/about#team" },
-    { label: "Blog",     href: "/blog" },
-    { label: "Contact",  href: "/contact" },
-  ],
-  Work: [
-    { label: "E-Mboni",      href: "/projects/e-mboni" },
-    { label: "All Projects", href: "/projects" },
-    { label: "Services",     href: "/services" },
-    { label: "Pricing",      href: "/services#pricing" },
-  ],
-  Programs: [
-    { label: "Internships & Training", href: "/about#program" },
-    { label: "Apply Now",              href: "/contact" },
-  ],
-};
+const columns = [
+  { title: "Services", links: services.map((s) => ({ label: s.name, href: `/services/${s.slug}` })) },
+  {
+    title: "Company",
+    links: [
+      { label: "E-Mboni", href: "/projects/e-mboni" },
+      { label: "Projects", href: "/projects" },
+      { label: "About us", href: "/about" },
+      { label: "Our team", href: "/about#team" },
+      { label: "Pricing", href: "/services#pricing" },
+      { label: "Blog", href: "/blog" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-950 text-slate-400 border-t border-slate-800">
-      <div className="max-w-7xl mx-auto px-6 md:px-10 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] gap-10">
-        <div>
-          <div className="flex items-center gap-3 mb-4">
-            <Image src={emblem} alt="" className="h-9 w-auto" />
-            <p className="text-white font-semibold tracking-[0.18em] text-sm uppercase">Vision Guard</p>
-          </div>
-          <p className="text-sm leading-relaxed mb-5">We develop vision. We drive innovation.</p>
-          <div className="flex flex-col gap-2.5 text-sm">
-            <a href={site.phoneHref} className="flex items-center gap-2 hover:text-white transition-colors"><Phone size={14} aria-hidden /> {site.phone}</a>
-            <a href={`mailto:${site.email}`} className="flex items-center gap-2 hover:text-white transition-colors"><Mail size={14} aria-hidden /> {site.email}</a>
-            <span className="flex items-center gap-2"><Clock size={14} aria-hidden /> {site.hours}</span>
-            <span className="flex items-center gap-2"><MapPin size={14} aria-hidden /> {site.location}</span>
-          </div>
+    <footer className="bg-page">
+      <div className="wrap py-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.7fr_1.2fr_1fr]">
+        <div className="sm:col-span-2 lg:col-span-1">
+          <Link href="/" aria-label="VisionGuard home" className="inline-block">
+            <LogoMark className="h-24 w-auto" />
+            <Wordmark className="mt-4 h-[17px] w-auto" />
+          </Link>
+          <p className="mt-4 text-soft">{site.tagline}</p>
+          <address className="mt-6 not-italic text-soft grid gap-1.5 justify-items-start">
+            <a href={site.phoneHref} className="hover:text-accent transition-colors">{site.phone}</a>
+            <a href={`mailto:${site.email}`} className="hover:text-accent transition-colors">{site.email}</a>
+            <span>{site.location}</span>
+            <span>{site.hours}</span>
+          </address>
         </div>
-
-        {Object.entries(footerLinks).map(([title, links]) => (
+        {columns.map(({ title, links }) => (
           <div key={title}>
-            <h2 className="text-white text-sm font-semibold mb-4">{title}</h2>
-            <ul className="flex flex-col gap-2.5">
+            <h2 className="font-semibold">{title}</h2>
+            <ul className="mt-4 grid gap-1">
               {links.map(({ label, href }) => (
-                <li key={label}>
-                  <Link href={href} className="text-sm hover:text-white transition-colors duration-200">{label}</Link>
-                </li>
+                <li key={href}><Link href={href} className="inline-block py-1 text-soft hover:text-accent transition-colors">{label}</Link></li>
               ))}
             </ul>
           </div>
         ))}
       </div>
-
-      <div className="border-t border-slate-800 px-6 md:px-10 py-5 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs">
-        <p>© {new Date().getFullYear()} VisionGuard. All rights reserved.</p>
-        <div className="flex gap-4">
+      <div className="wrap">
+        <div className="border-t border-rule py-6 flex flex-wrap justify-between gap-3 text-sm text-soft">
+          <p>© {new Date().getFullYear()} {site.name}</p>
           {site.socials.map(({ label, handle, href }) => (
-            <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors duration-200">{label} {handle}</a>
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">{label} {handle}</a>
           ))}
         </div>
       </div>

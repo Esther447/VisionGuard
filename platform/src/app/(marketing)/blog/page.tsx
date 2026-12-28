@@ -1,32 +1,21 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import BlogHero from "@/components/sections/blog/BlogHero";
+import Page from "@/components/Page";
+import PageHead from "@/components/PageHead";
 import CTA from "@/components/sections/CTA";
-import { posts, formatDate } from "@/lib/posts";
+import PostList from "@/components/sections/PostList";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description: "Project news from VisionGuard and practical guides for businesses growing online in Rwanda.",
-};
+export const metadata = pageMeta({
+  title: "Blog: Web, SEO and Project News",
+  description: "Project news from VisionGuard and practical guides on websites and Google for businesses growing online in Rwanda.",
+  path: "/blog",
+});
 
 export default function BlogPage() {
   return (
-    <>
-      <BlogHero />
-      <section className="bg-white py-16 md:py-20 px-6 md:px-10">
-        <ul className="max-w-4xl mx-auto divide-y divide-slate-200">
-          {posts.map((post) => (
-            <li key={post.slug}>
-              <Link href={`/blog/${post.slug}`} className="group block py-10">
-                <p className="text-slate-500 text-sm">{post.category}, {formatDate(post.date)}</p>
-                <h2 className="mt-2 text-slate-800 group-hover:text-blue-700 font-bold text-2xl md:text-3xl leading-snug transition-colors">{post.title}</h2>
-                <p className="mt-3 text-slate-600 leading-relaxed">{post.excerpt}</p>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+    <Page>
+      <PageHead trail={[{ label: "Blog", href: "/blog" }]} title="Notes from our work" lede="Project news, and practical guides for businesses growing online in Rwanda." />
+      <section className="wrap pb-[clamp(4.5rem,9vw,8rem)]"><PostList as="h2" /></section>
       <CTA />
-    </>
+    </Page>
   );
 }
