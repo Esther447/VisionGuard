@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import Page from "@/components/Page";
 import PageHead from "@/components/PageHead";
+import TeamPhoto from "@/components/TeamPhoto";
 import CTA from "@/components/sections/CTA";
 import { pageMeta } from "@/lib/seo";
 import { team } from "@/lib/team";
@@ -53,8 +54,9 @@ export default function AboutPage() {
           <p className="lede" data-reveal>Every technical member contributes to engineering and also owns a clear area of the company.</p>
         </div>
         <ul className="border-b border-rule">
-          {team.map(({ name, role, focus, desc }) => (
-            <li key={name} data-reveal className="grid gap-x-10 gap-y-2 border-t border-rule py-8 lg:grid-cols-[1.2fr_1fr_1.4fr]">
+          {team.map(({ name, role, focus, desc, photo }) => (
+            <li key={name} data-reveal className="grid grid-cols-[6rem_1fr] items-start gap-x-6 gap-y-2 border-t border-rule py-8 sm:grid-cols-[9rem_1fr] sm:gap-x-8 lg:grid-cols-[9rem_1.2fr_1fr_1.4fr] lg:items-center lg:gap-x-10">
+              <TeamPhoto name={name} photo={photo} sizes="(min-width: 640px) 144px, 96px" className="row-span-3 size-24 rounded-xl text-2xl sm:size-36 sm:text-3xl lg:row-span-1" />
               <h3 className="title !text-[clamp(1.45rem,2.3vw,2rem)]">{name}</h3>
               <p><span className="font-semibold">{role}</span><br /><span className="text-soft">{focus}</span></p>
               <p className="text-soft leading-relaxed">{desc}</p>

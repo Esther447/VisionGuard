@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Page from "@/components/Page";
+import TeamPhoto from "@/components/TeamPhoto";
 import CTA from "@/components/sections/CTA";
 import FeaturedProject from "@/components/sections/FeaturedProject";
 import Hero from "@/components/sections/Hero";
@@ -40,9 +41,10 @@ export default function Home() {
           <p className="mt-7"><Link href="/about" className="link">More about us</Link></p>
         </div>
         <ul className="border-b border-rule">
-          {team.map(({ name, role }) => (
-            <li key={name} data-reveal className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-rule py-5">
-              <span className="item">{name}</span><span className="text-soft">{role}</span>
+          {team.map(({ name, role, photo }) => (
+            <li key={name} data-reveal className="flex items-center gap-5 border-t border-rule py-4">
+              <TeamPhoto name={name} photo={photo} sizes="64px" className="size-16 rounded-lg" />
+              <span className="flex grow flex-wrap items-baseline justify-between gap-x-6 gap-y-1"><span className="item">{name}</span><span className="text-soft">{role}</span></span>
             </li>
           ))}
         </ul>
