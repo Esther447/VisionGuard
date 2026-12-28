@@ -6,25 +6,30 @@ export type Post = {
   description: string; seoTitle?: string;
   /** The page this article naturally leads to. */
   next: { href: string; label: string };
+  /** Shows the button to the award post on X, and links to press coverage. */
+  award?: boolean;
+  /** Picture beside the text. */
+  picture?: "award" | "poster";
   sections: { heading?: string; paragraphs?: string[]; list?: string[] }[];
 };
 
 export const posts: Post[] = [
   {
-    slug: "introducing-e-mboni",
-    title: "Introducing E-Mboni, a wearable assistant for people with visual impairments",
-    date: "2026-12-26",
-    category: "Projects",
-    excerpt: "What E-Mboni is, who it is for, and how the device and the app work together.",
-    description: "What E-Mboni is, who it is for, and how the wearable and its app use AI vision and voice guidance to help people who are blind or visually impaired.",
-    seoTitle: "Introducing E-Mboni, a Wearable for the Blind",
+    slug: eMboni.recognition.article,
+    title: "E-Mboni wins seed funding at DSE Talent Connect 2026",
+    seoTitle: "E-Mboni Wins at DSE Talent Connect 2026",
+    date: "2026-12-28",
+    category: "Company news",
+    excerpt: "Our wearable for people who are blind was one of the winning projects at the awards in Kigali.",
+    description: "E-Mboni, VisionGuard's wearable for people who are blind or visually impaired, won Rwf 7.5 million in seed funding at DSE Talent Connect 2026 in Kigali.",
     next: { href: "/projects/e-mboni", label: "See the E-Mboni project" },
+    award: true,
+    picture: "award",
     sections: [
-      { paragraphs: [eMboni.solution, "It clips on, so the wearer's hands stay free."] },
-      { heading: "Why we are building it", paragraphs: [eMboni.mission, `Our vision is ${eMboni.vision.charAt(0).toLowerCase()}${eMboni.vision.slice(1)}`] },
-      { heading: "How it works", list: eMboni.features.map((f) => `${f.title}: ${f.desc}`) },
-      { heading: "The app", paragraphs: ["The companion app centres on a single Tap to Speak button. Below it are three quick actions: Detect Surroundings, Voice Guidance, and Emergency Alert."] },
-      { heading: "Get involved", paragraphs: ["If you work with people who are blind or visually impaired, or would like to support the project, we would like to hear from you. Our contact details are at the bottom of this page."] },
+      { paragraphs: [eMboni.recognition.text] },
+      { heading: "About the awards", paragraphs: ["Twenty young innovators shared Rwf 90 million in seed funding. Their projects covered healthcare, education, agriculture, business and financial inclusion.", eMboni.recognition.programme] },
+      { heading: "What E-Mboni does", paragraphs: [eMboni.solution] },
+      { heading: "What comes next", paragraphs: ["The funding goes towards developing the device further and working towards bringing it to market. If you work with people who are blind or visually impaired, or would like to support the project, we would like to hear from you."] },
     ],
   },
   {
@@ -60,6 +65,26 @@ export const posts: Post[] = [
       { heading: "Use the words your customers use", paragraphs: ["Think about what someone would type: \"car repair in Nyamirambo\", not \"automotive solutions\". Use those words in your page titles and headings, and give each main service its own page."] },
       { heading: "Ask for honest reviews", paragraphs: ["After a good job, send the customer your review link. Reply to every review, including the critical ones. Never buy or invent reviews: it breaks Google's rules, and customers notice."] },
       { heading: "Give it time", paragraphs: ["Changes can take weeks or months to show. Google Search Console is free and shows which searches bring people to your site."] },
+    ],
+  },
+  {
+    slug: "introducing-e-mboni",
+    title: "Introducing E-Mboni, a wearable assistant for people with visual impairments",
+    date: "2026-12-26",
+    category: "Projects",
+    excerpt: "What E-Mboni is, who it is for, and how the device and the app work together.",
+    description: "What E-Mboni is, who it is for, and how the wearable and its app use AI vision and voice guidance to help people who are blind or visually impaired.",
+    seoTitle: "Introducing E-Mboni, a Wearable for the Blind",
+    next: { href: "/projects/e-mboni", label: "See the E-Mboni project" },
+    award: true,
+    picture: "poster",
+    sections: [
+      { paragraphs: [eMboni.solution, "It clips on, so the wearer's hands stay free."] },
+      { heading: "Why we are building it", paragraphs: [eMboni.mission, `Our vision is ${eMboni.vision.charAt(0).toLowerCase()}${eMboni.vision.slice(1)}`] },
+      { heading: "How it works", list: eMboni.features.map((f) => `${f.title}: ${f.desc}`) },
+      { heading: "The app", paragraphs: ["The companion app centres on a single Tap to Speak button. Below it are three quick actions: Detect Surroundings, Voice Guidance, and Emergency Alert."] },
+      { heading: "Recognition", paragraphs: [eMboni.recognition.text] },
+      { heading: "Get involved", paragraphs: ["If you work with people who are blind or visually impaired, or would like to support the project, we would like to hear from you. Our contact details are at the bottom of this page."] },
     ],
   },
 ];

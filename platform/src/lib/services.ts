@@ -1,5 +1,7 @@
 export type Service = {
   slug: string; name: string; short: string;
+  /** What this service does for its building on the homepage street. */
+  street: string;
   /** Page title and heading: written the way people search. */
   seoTitle: string; heading: string; description: string;
   intro: string[];
@@ -12,6 +14,7 @@ export const services: Service[] = [
   {
     slug: "web-design",
     name: "Web design and development",
+    street: "The shop gets a fast website that opens well on any phone.",
     short: "Fast, mobile-first websites that explain what you do and make it easy to contact you.",
     seoTitle: "Website Design in Kigali, Rwanda",
     heading: "Website design and development in Kigali",
@@ -38,6 +41,7 @@ export const services: Service[] = [
   {
     slug: "digital-systems",
     name: "Digital systems and platforms",
+    street: "The clinic takes bookings online and sees its day in one place.",
     short: "Booking systems, dashboards, student portals and stock tools, built around how you already work.",
     seoTitle: "Custom Software & Management Systems in Rwanda",
     heading: "Custom software and management systems",
@@ -63,6 +67,7 @@ export const services: Service[] = [
   {
     slug: "seo",
     name: "SEO and online visibility",
+    street: "The café turns up when people nearby search on Google.",
     short: "Help local customers find you on Google Search and Google Maps.",
     seoTitle: "SEO Services in Rwanda",
     heading: "SEO and Google visibility for businesses in Rwanda",
@@ -88,6 +93,7 @@ export const services: Service[] = [
   {
     slug: "smart-iot",
     name: "Smart IoT systems",
+    street: "The farm gets sensors that report to a phone.",
     short: "Connected devices and the software behind them, from sensors to companion apps.",
     seoTitle: "IoT Development in Rwanda",
     heading: "Smart IoT devices and connected systems",
@@ -111,6 +117,7 @@ export const services: Service[] = [
   {
     slug: "branding",
     name: "Brand and digital identity",
+    street: "The new business gets a logo and colours people remember.",
     short: "A logo, colours and guidelines that make you look like the same company everywhere.",
     seoTitle: "Logo & Brand Identity Design in Kigali",
     heading: "Logo and brand identity design",
@@ -134,6 +141,7 @@ export const services: Service[] = [
   {
     slug: "internships-training",
     name: "Internships and training",
+    street: "Students learn by building real projects with our team.",
     short: "Hands-on programs for students and graduates who want to build real digital skills.",
     seoTitle: "Web Development Internships & Training in Kigali",
     heading: "Tech internships and training in Kigali",
