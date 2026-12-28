@@ -3,9 +3,9 @@ export const site = {
   name: "VisionGuard",
   url: "https://visionguard.digital",
   tagline: "We develop vision. We drive innovation.",
-  title: "VisionGuard | Websites, Smart IoT & Assistive Tech in Rwanda",
+  title: "VisionGuard | Websites, Software & Smart IoT in Rwanda",
   description:
-    "VisionGuard is a technology company in Kigali, Rwanda. We build websites, digital systems, smart IoT devices, and E-Mboni, a wearable aid for blind people.",
+    "VisionGuard is a technology company in Kigali, Rwanda. We build websites, booking and management systems, smart devices and brands.",
   email: "info@visionguard.digital",
   phone: "+250 798 334 054",
   phoneHref: "tel:+250798334054",

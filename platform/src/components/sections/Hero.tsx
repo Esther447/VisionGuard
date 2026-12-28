@@ -1,26 +1,27 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import HeroEye from "@/components/HeroEye";
+import Street from "@/components/Street";
+import StreetLens from "@/components/StreetLens";
+import { services } from "@/lib/services";
 
 const delay = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
 export default function Hero() {
   return (
     <section className="overflow-clip">
-      <div className="wrap grid gap-y-8 lg:grid-cols-[1.08fr_1fr] items-center pt-8 pb-16 lg:py-0 lg:min-h-[min(86svh,54rem)]">
-        <div className="order-2 lg:order-1 relative">
-          <h1 className="display rise">Websites, smart devices and assistive technology, built in Kigali.</h1>
-          <p className="lede rise mt-6 max-w-[34rem]" style={delay(1)}>
-            VisionGuard helps businesses and schools work better online, and makes E-Mboni,
-            a wearable assistant for people who are blind or visually impaired.
+      <div className="wrap grid gap-x-16 gap-y-5 pt-8 pb-8 md:pt-12 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:pb-4">
+        <h1 className="display rise">Websites, software and smart devices, built in Kigali.</h1>
+        <div>
+          <p className="lede rise max-w-[34rem]" style={delay(1)}>
+            We look at how your business or school works today, then build what would help. Here is what that could mean along one street.
           </p>
-          <div className="rise mt-9 flex flex-wrap gap-3" style={delay(2)}>
-            <Link href="/contact" className="btn btn-solid">Start a project <ArrowRight size={18} aria-hidden /></Link>
-            <Link href="/projects/e-mboni" className="btn btn-line">Meet E-Mboni</Link>
+          <div className="rise mt-5 flex flex-wrap gap-3" style={delay(2)}>
+            <Link href="/contact" className="btn btn-solid">Start a project <ArrowRight size={17} aria-hidden /></Link>
+            <Link href="/services#pricing" className="btn btn-line">See prices</Link>
           </div>
         </div>
-        <HeroEye className="order-1 lg:order-2 w-full max-w-[30rem] lg:max-w-none lg:w-[122%] h-auto mx-auto lg:mx-0" />
       </div>
+      <StreetLens stops={services.map(({ slug, name, street }) => ({ slug, name, street }))} quiet={<Street />} lit={<Street lit />} />
     </section>
   );
 }

@@ -8,10 +8,10 @@ const columns = [
   {
     title: "Company",
     links: [
-      { label: "E-Mboni", href: "/projects/e-mboni" },
-      { label: "Projects", href: "/projects" },
       { label: "About us", href: "/about" },
       { label: "Our team", href: "/about#team" },
+      { label: "Projects", href: "/projects" },
+      { label: "E-Mboni", href: "/projects/e-mboni" },
       { label: "Pricing", href: "/services#pricing" },
       { label: "Blog", href: "/blog" },
       { label: "Contact", href: "/contact" },
@@ -22,11 +22,11 @@ const columns = [
 export default function Footer() {
   return (
     <footer className="bg-page">
-      <div className="wrap py-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.7fr_1.2fr_1fr]">
+      <div className="wrap py-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.7fr_1.2fr_1fr]">
         <div className="sm:col-span-2 lg:col-span-1">
           <Link href="/" aria-label="VisionGuard home" className="inline-block">
-            <LogoMark className="h-24 w-auto" />
-            <Wordmark className="mt-4 h-[17px] w-auto" />
+            <LogoMark className="h-16 w-auto" />
+            <Wordmark className="mt-4 h-[13px] w-auto" />
           </Link>
           <p className="mt-4 text-soft">{site.tagline}</p>
           <address className="mt-6 not-italic text-soft grid gap-1.5 justify-items-start">

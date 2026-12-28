@@ -59,13 +59,13 @@ export const serviceSchema = (s: { name: string; description: string; path: stri
   areaServed: { "@type": "Country", name: "Rwanda" },
 });
 
-export const articleSchema = (p: { title: string; excerpt: string; date: string; slug: string }) => ({
+export const articleSchema = (p: { title: string; excerpt: string; date: string; slug: string; picture?: string }) => ({
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   headline: p.title,
   description: p.excerpt,
   datePublished: p.date,
-  image: `${site.url}/og-image.png`,
+  image: `${site.url}${p.picture === "award" ? "/og-award.jpg" : p.picture ? "/og-e-mboni.png" : "/og-image.png"}`,
   mainEntityOfPage: `${site.url}/blog/${p.slug}`,
   author: { "@id": orgId },
   publisher: { "@id": orgId },
