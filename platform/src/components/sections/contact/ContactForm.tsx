@@ -4,11 +4,11 @@ import { ArrowRight, Check } from "lucide-react";
 import { enquiryBody, enquirySubject, limits, topics, type Enquiry } from "@/lib/contact";
 import { site } from "@/lib/site";
 
-const info = [
-  { label: "Phone", value: site.phone, href: site.phoneHref },
-  { label: "Email", value: site.email, href: `mailto:${site.email}` },
-  { label: "Location", value: site.location },
-  { label: "Working hours", value: site.hours },
+const info: { label: string; items: { label: string; href?: string }[] }[] = [
+  { label: "Phone", items: site.phones },
+  { label: "Email", items: [{ label: site.email, href: `mailto:${site.email}` }] },
+  { label: "Location", items: [{ label: site.location }] },
+  { label: "Working hours", items: [{ label: site.hours }] },
 ];
 
 const inputClass =
@@ -55,10 +55,12 @@ export default function ContactForm() {
     <section className="bg-band">
       <div className="wrap section grid gap-14 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
         <dl className="grid content-start">
-          {info.map(({ label, value, href }) => (
+          {info.map(({ label, items }) => (
             <div key={label} className="border-t border-rule py-5">
               <dt className="text-soft">{label}</dt>
-              <dd className="item mt-1 break-words">{href ? <a href={href} className="hover:text-accent transition-colors">{value}</a> : value}</dd>
+              {items.map(({ label: text, href }) => (
+                <dd key={text} className="item mt-1 break-words">{href ? <a href={href} className="hover:text-accent transition-colors">{text}</a> : text}</dd>
+              ))}
             </div>
           ))}
         </dl>
@@ -107,7 +109,7 @@ export default function ContactForm() {
           <div role="alert" className="empty:hidden">
             {state.step === "failed" && (
               <p className="border-l-4 border-[#d43c3c] pl-4 leading-relaxed">
-                {state.problem} Your text is still here, so you can try again. You can also <a href={state.mailto} className="text-accent underline">send it from your email app</a> or call <a href={site.phoneHref} className="text-accent underline">{site.phone}</a>.
+                {state.problem} Your text is still here, so you can try again. You can also <a href={state.mailto} className="text-accent underline">send it from your email app</a> or call <a href={site.phones[0].href} className="text-accent underline">{site.phones[0].label}</a>.
               </p>
             )}
           </div>

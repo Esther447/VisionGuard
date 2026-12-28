@@ -34,7 +34,7 @@ export const organizationSchema = {
       logo: `${site.url}/brand/visionguard-icon.png`,
       image: `${site.url}/og-image.png`,
       email: site.email,
-      telephone: site.phone,
+      telephone: site.phones.map((p) => p.label),
       address: { "@type": "PostalAddress", addressLocality: "Kigali", addressCountry: "RW" },
       areaServed: { "@type": "Country", name: "Rwanda" },
       openingHoursSpecification: {
