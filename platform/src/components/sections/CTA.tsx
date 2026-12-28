@@ -17,7 +17,7 @@ export default function CTA({ title = "Tell us what you want to build.", text = 
           <Link href="/contact" data-reveal className="btn mt-6 bg-white text-[#14203a] hover:bg-[#cfdcff]">Start a project <ArrowRight size={18} aria-hidden /></Link>
         </div>
         <address className="not-italic grid gap-3 lg:pt-2 justify-items-start text-[clamp(1.05rem,1.4vw,1.2rem)] font-semibold" data-reveal>
-          <a href={site.phoneHref} className="link hover:!text-white">{site.phone}</a>
+          {site.phones.map(({ label, href }) => <a key={href} href={href} className="link hover:!text-white">{label}</a>)}
           <a href={`mailto:${site.email}`} className="link hover:!text-white break-all">{site.email}</a>
         </address>
       </div>

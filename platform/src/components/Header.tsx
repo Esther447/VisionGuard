@@ -54,7 +54,7 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-1 sm:gap-3">
-          <a href={site.phoneHref} className="hidden xl:block font-medium text-soft hover:text-ink transition-colors tabular-nums">{site.phone}</a>
+          <a href={site.phones[0].href} className="hidden xl:block font-medium text-soft hover:text-ink transition-colors tabular-nums">{site.phones[0].label}</a>
           <ThemeToggle />
           <Link href="/contact" className="btn btn-solid !hidden lg:!inline-flex !min-h-11 !py-2">Start a project</Link>
           <button type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-menu"
@@ -75,7 +75,7 @@ export default function Header() {
             ))}
             <li className="mt-4 grid gap-3 sm:grid-cols-2">
               <Link href="/contact" onClick={() => setMenuOpen(false)} className="btn btn-solid">Start a project</Link>
-              <a href={site.phoneHref} className="btn btn-line">Call {site.phone}</a>
+              <a href={site.phones[0].href} className="btn btn-line">Call {site.phones[0].label}</a>
             </li>
           </ul>
         </nav>

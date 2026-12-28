@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Contact Us in Kigali",
-  description: "Call +250 798 334 054 or write to VisionGuard in Kigali, Rwanda about a website, custom software, IoT project, E-Mboni or an internship.",
+  description: "Call +250 798 334 054 or +250 793 316 246, or write to VisionGuard in Kigali about a website, custom software, IoT project, E-Mboni or an internship.",
   path: "/contact",
 });
 

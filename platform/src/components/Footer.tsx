@@ -30,7 +30,7 @@ export default function Footer() {
           </Link>
           <p className="mt-4 text-soft">{site.tagline}</p>
           <address className="mt-6 not-italic text-soft grid gap-1.5 justify-items-start">
-            <a href={site.phoneHref} className="hover:text-accent transition-colors">{site.phone}</a>
+            {site.phones.map(({ label, href }) => <a key={href} href={href} className="hover:text-accent transition-colors">{label}</a>)}
             <a href={`mailto:${site.email}`} className="hover:text-accent transition-colors">{site.email}</a>
             <span>{site.location}</span>
             <span>{site.hours}</span>
