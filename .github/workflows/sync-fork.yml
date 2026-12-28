@@ -1,0 +1,29 @@
+# Keeps Esther447/VisionGuard (the fork that publishes visionguard.digital) up to date with ingdia/VisionGuard.
+# Runs only in the fork. It never overwrites: if someone has committed directly to the fork's main,
+# the push is refused and the run fails, so that change can be moved to ingdia/VisionGuard first.
+# GitHub does not let this job copy changes to workflow files. For those, use "Sync fork" on the fork's page.
+name: Sync from ingdia/VisionGuard
+
+on:
+  schedule:
+    - cron: "7-59/10 * * * *" # every 10 minutes, avoiding the busy start of the hour
+  workflow_dispatch: # adds a "Run workflow" button
+
+permissions:
+  contents: write
+
+concurrency: sync-fork
+
+jobs:
+  sync:
+    if: github.repository == 'Esther447/VisionGuard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Copy new commits on main
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone --quiet --bare --single-branch --branch main https://github.com/ingdia/VisionGuard.git upstream
+          cd upstream
+          git push "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" main:main
